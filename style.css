@@ -1,0 +1,268 @@
+/* ================== RESET ================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ================== BODY ================== */
+body {
+    font-family: 'Segoe UI', Tahoma, Verdana, sans-serif;
+    background: linear-gradient(135deg, hsl(229, 88%, 10%), hsl(38, 78%, 16%));
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 50px 20px;
+    perspective: 1200px;
+    user-select: none;
+}
+
+/* ================== CONTAINER ================== */
+#container {
+    width: 100%;
+    max-width: 700px;
+    background: linear-gradient(145deg, #1a1a1a, #2c2c2c);
+    border-radius: 25px;
+    padding: 40px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+#container:hover {
+    transform: translateY(-10px) rotateX(3deg);
+    box-shadow: 0 30px 70px rgba(0,0,0,0.9);
+}
+
+/* ================== HEADER / TITLE ================== */
+h1 {
+    text-align: center;
+    font-size: 3rem;
+    margin-bottom: 35px;
+    color: hsl(229, 88%, 70%);
+    text-shadow: 0 4px 15px rgba(0,0,0,0.7);
+    letter-spacing: 2px;
+    animation: titleGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes titleGlow {
+    0% { text-shadow: 0 0 10px hsl(229,88%,60%), 0 0 20px hsl(229,88%,50%); }
+    100% { text-shadow: 0 0 25px hsl(229,88%,80%), 0 0 50px hsl(229,88%,70%); }
+}
+
+/* ================== INPUT ================== */
+#taskInput {
+    width: 70%;
+    padding: 15px 20px;
+    border-radius: 25px;
+    border: 2px solid hsl(229, 88%, 47%);
+    font-size: 1.4rem;
+    outline: none;
+    background: #222;
+    color: #fff;
+    box-shadow: inset 3px 3px 10px rgba(0,0,0,0.7),
+                inset -3px -3px 10px rgba(255,255,255,0.05);
+    transition: all 0.4s ease, transform 0.3s ease;
+    margin-right: 15px;
+}
+
+#taskInput:focus {
+    border-color: hsl(229, 88%, 67%);
+    box-shadow: 0 0 25px hsl(229,88%,60%);
+    transform: scale(1.05);
+}
+
+/* ================== ADD BUTTON ================== */
+#addTaskButton {
+    padding: 15px 30px;
+    font-size: 1.5rem;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(145deg, hsl(229,88%,47%), hsl(229,88%,57%));
+    color: #fff;
+    transition: all 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#addTaskButton:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.7);
+    background: linear-gradient(145deg, hsl(229,88%,57%), hsl(229,88%,67%));
+}
+
+#addTaskButton:active {
+    transform: translateY(0) scale(0.95);
+    box-shadow: 0 5px 10px rgba(0,0,0,0.5);
+}
+
+/* ================== TASK LIST ================== */
+ul {
+    list-style: none;
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.UlList {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 20px;
+    border-radius: 20px;
+    background: linear-gradient(145deg, rgba(255,255,255,0.05), rgba(0,0,0,0.3));
+    border: 2px solid rgba(255,255,255,0.2);
+    min-height: 60px;
+    transition: all 0.4s ease, transform 0.4s ease, box-shadow 0.4s ease;
+    perspective: 1200px;
+}
+
+.UlList:hover {
+    transform: translateY(-10px) rotateX(5deg) rotateY(3deg);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.8);
+    background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(0,0,0,0.5));
+}
+
+/* ================== CHECKBOX ================== */
+.checkbox {
+    transform: scale(1.6);
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.checkbox:hover {
+    transform: scale(1.9) rotate(10deg);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+}
+
+/* ================== TASK TEXT ================== */
+.UlList span {
+    flex: 1;
+    font-size: 1.4rem;
+    text-align: left;
+    word-wrap: break-word;
+    color: #fff;
+    transition: transform 0.3s, color 0.3s;
+}
+
+span{
+    user-select: auto;
+}
+.UlList span.completed {
+    text-decoration: line-through;
+    color: hsl(120, 60%, 65%);
+    transform: scale(0.95);
+
+}
+
+/* ================== BUTTONS ================== */
+.deleteBtn,
+.editBtn {
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 1.2rem;
+    border: 2px solid hsl(0, 93%, 52%);
+    background: transparent;
+    color: hsl(0,93%,52%);
+    cursor: pointer;
+    transition: all 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.deleteBtn:hover,
+.editBtn:hover {
+    background: hsl(0,93%,52%);
+    color: #fff;
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+}
+
+/* ================== COUNTERS ================== */
+#completed,
+#unCompleted {
+    font-weight: bold;
+    font-size: 1.4rem;
+    margin: 20px 10px 0;
+    display: inline-block;
+}
+
+/* ================== MODAL ================== */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6);
+    justify-content: center;
+    align-items: center;
+    perspective: 1200px;
+    z-index: 1000;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background: linear-gradient(145deg, #1e1e1e, #2c2c2c);
+    padding: 25px;
+    border-radius: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    min-width: 350px;
+    max-width: 500px;
+    transform: rotateX(-35deg) scale(0.7);
+    opacity: 0;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.7);
+    transition: all 0.5s cubic-bezier(0.4,0,0.2,1);
+}
+
+.modal.show .modal-content {
+    transform: rotateX(0deg) scale(1);
+    opacity: 1;
+}
+
+#editInput {
+    padding: 15px;
+    font-size: 1.2rem;
+    border-radius: 15px;
+    border: none;
+    outline: none;
+    background: #333;
+    color: #fff;
+    box-shadow: inset 2px 2px 8px rgba(0,0,0,0.5), inset -2px -2px 8px rgba(255,255,255,0.05);
+    transition: transform 0.3s;
+}
+
+#editInput:focus {
+    transform: scale(1.05);
+}
+
+.modal-content button {
+    padding: 12px 20px;
+    font-size: 1.15rem;
+    border-radius: 15px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.25s ease-in-out;
+}
+
+.modal-content button:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+}
+
+.modal-content button:active {
+    transform: translateY(0) scale(0.95);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+/* ================== RESPONSIVE ================== */
+@media (max-width: 700px) {
+    #taskInput { width: 60%; }
+    .UlList { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .services { flex-direction: column; }
+}
